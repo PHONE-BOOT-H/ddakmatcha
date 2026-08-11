@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>딱맞차 — 공항 갈 때 몇 시 열차를 타야 하나</title>
+<meta name="description" content="항공편과 출발역을 고르면 타야 할 열차와 공항에서 기다리는 시간을 알려줍니다. 코레일·인천국제공항공사 공공데이터 실시간 조회.">
+<meta name="theme-color" content="#0a0c11" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="딱맞차">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body class="app">
+
+<div class="frame">
+
+  <!-- 데스크톱에서만. 폰에서는 화면 자체가 앱이라 필요 없다. -->
+  <aside class="pitch">
+    <a class="logo" href="/">
+      <span class="g"><i style="height:7px"></i><i style="height:11px"></i><i style="height:16px"></i></span>
+      딱맞차
+    </a>
+    <h1>공항에서 <span class="o">버리는 시간</span>은<br>몇 시 열차를 탔느냐로<br>정해진다</h1>
+    <p>불안해서 한 편 앞당겨 탄다. 그러면 공항에서 그만큼 더 기다린다.
+      전국 63개 역에서, 오늘 인천공항을 떠나는 모든 항공편에 대해 계산한다.</p>
+    <div class="pitch-links">
+      <a class="act primary" href="/about.html">어떻게 계산하나<span class="cap"><i data-ico="arrow"></i></span></a>
+      <span class="hintline"><i data-ico="plane"></i>폰에서 열면 그대로 앱이 됩니다. 홈 화면에 추가해 보세요.</span>
+    </div>
+  </aside>
+
+  <div class="device">
+    <div class="screen">
+
+      <header class="bar">
+        <a class="logo" href="/" aria-label="딱맞차 홈">
+          <span class="g"><i style="height:7px"></i><i style="height:11px"></i><i style="height:16px"></i></span>
+          딱맞차
+        </a>
+        <a class="about-link" href="/about.html">계산 방법<span class="cap"><i data-ico="arrow"></i></span></a>
+      </header>
+
+      <main class="app-main">
+        <span class="eyeb"><span class="dot"></span>코레일 · 인천국제공항공사 실시간 데이터</span>
+        <h2 class="screen-title" id="screen-title">공항 갈 때<br>몇 시 열차</h2>
+
+        <div class="mode" id="mode" role="radiogroup" aria-label="방향">
+          <button type="button" role="radio" data-mode="out" aria-checked="true">공항 가는 길</button>
+          <button type="button" role="radio" data-mode="in" aria-checked="false">공항에서 가는 길</button>
+        </div>
+
+        <div class="asks">
+          <div class="asks-in">
+            <button class="ask f1" type="button" data-pick="date">
+              <span class="ib"><i data-ico="calendar"></i></span>
+              <span class="txt"><span class="q">언제</span><span class="v" id="v-date">—</span></span>
+            </button>
+            <button class="ask f2" type="button" data-pick="stn">
+              <span class="ib"><i data-ico="pin"></i></span>
+              <span class="txt"><span class="q" id="q-stn">어디서</span><span class="v" id="v-stn">—</span></span>
+            </button>
+            <button class="ask f3 wide" type="button" data-pick="flt">
+              <span class="ib"><i data-ico="plane"></i></span>
+              <span class="txt"><span class="q" id="q-flt">어떤 비행기</span><span class="v" id="v-flt">—</span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lead" id="lead">
+          <div class="lead-row">
+            <span class="lead-q" id="lead-q">공항에 도착할 시각</span>
+            <span class="lead-step">
+              <button type="button" data-lead="-1" aria-label="줄이기">−</button>
+              <b id="lead-v" aria-live="polite">출발 2시간 전</b>
+              <button type="button" data-lead="1" aria-label="늘리기">+</button>
+            </span>
+          </div>
+          <p class="lead-note" id="lead-note"></p>
+        </div>
+
+        <button class="askai" type="button" id="askai">
+          <span class="ib"><i data-ico="chat"></i></span>
+          <span class="txt">
+            <span class="q">말로 물어보기</span>
+            <span class="v" id="askai-eg">“광주송정에서 내일 오사카 가는데 몇 시 기차?”</span>
+          </span>
+          <i data-ico="chevron" class="go"></i>
+        </button>
+
+        <div class="recents" id="recents" hidden></div>
+
+        <section id="answer" class="answer busy" aria-live="polite">
+          <div class="ans-in">
+            <div class="loading"><span class="sk big"></span><span class="sk mid"></span><span class="sk sm"></span></div>
+          </div>
+        </section>
+
+        <div id="acts" class="acts" hidden>
+          <button id="ics" class="act primary" type="button">달력에 넣기<span class="cap"><i data-ico="calendar"></i></span></button>
+          <button id="share" class="act" type="button">공유<span class="cap"><i data-ico="share"></i></span></button>
+        </div>
+
+        <details id="more" class="more" hidden>
+          <summary><i data-ico="chevron"></i><span id="more-label">다른 열차도 보기</span></summary>
+          <div class="legend"><i class="r">철도</i><i class="a">공항철도</i><i class="w">그냥 기다림</i><i class="c">수속</i></div>
+          <div id="rows"></div>
+          <p class="fine" id="fine"></p>
+        </details>
+
+        <p class="tail" id="tail"></p>
+      </main>
+
+    </div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="sheet-back" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-grab"></div>
+    <div class="sheet-in">
+      <div class="sheet-head">
+        <h3 id="sheet-title">고르기</h3>
+        <button class="sheet-x" type="button" data-close aria-label="닫기"><i data-ico="close"></i></button>
+      </div>
+      <div class="sheet-search" id="sheet-search" hidden>
+        <label><i data-ico="search"></i>
+          <input type="search" id="sheet-q" placeholder="검색" autocomplete="off" enterkeyhint="search">
+        </label>
+      </div>
+      <div class="sheet-list" id="sheet-list" role="listbox"></div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-wrap chat-wrap" id="chat" hidden>
+  <div class="sheet-back" data-close></div>
+  <div class="sheet chat" role="dialog" aria-modal="true" aria-labelledby="chat-title">
+    <div class="sheet-grab"></div>
+    <div class="sheet-in">
+      <div class="sheet-head">
+        <h3 id="chat-title">말로 물어보기</h3>
+        <button class="sheet-x" type="button" data-close aria-label="닫기"><i data-ico="close"></i></button>
+      </div>
+      <div class="chat-log" id="chat-log" aria-live="polite"></div>
+      <form class="chat-in" id="chat-form">
+        <input id="chat-q" type="text" placeholder="어디서 출발해 어디로 가세요?"
+               autocomplete="off" enterkeyhint="send" aria-label="질문">
+        <button type="submit" aria-label="보내기"><i data-ico="arrow"></i></button>
+      </form>
+      <p class="chat-note">답 문장은 계산 결과를 그대로 조립합니다. AI 는 말을 알아듣는 일만 합니다.</p>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/tool.js"></script>
+</body>
+</html>

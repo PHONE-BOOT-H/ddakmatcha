@@ -1,0 +1,355 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css");
+
+:root {
+  --bg: #0a0c11;
+  --bg2: #0e1118;
+  --card: #12151d;
+  --line: #1e2430;
+  --line2: #161b24;
+  --tx: #e9edf4;
+  --tx2: #a8b2c1;
+  --tx3: #6f7a8a;
+  --tx4: #4b5462;
+  --rail: #6e6ff3;
+  --air: #3fd0dc;
+  --idle: #f5a524;
+  --pick: #4ade80;
+  --idle-dim: #f5a52426;
+  --mono: "Pretendard Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --pad: clamp(18px, 5vw, 72px);
+  --ease: cubic-bezier(.4, 0, .2, 1);
+}
+:root[data-theme="light"] {
+  --bg: #f4f6fa; --bg2: #eceff5; --card: #fff; --line: #dde3ed; --line2: #e9edf4;
+  --tx: #0f131a; --tx2: #48525f; --tx3: #727d8c; --tx4: #98a2b0;
+  --rail: #3a3ccc; --air: #0d8f9b; --idle: #c2700a; --pick: #15803d; --idle-dim: #c2700a1f;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f4f6fa; --bg2: #eceff5; --card: #fff; --line: #dde3ed; --line2: #e9edf4;
+    --tx: #0f131a; --tx2: #48525f; --tx3: #727d8c; --tx4: #98a2b0;
+    --rail: #3a3ccc; --air: #0d8f9b; --idle: #c2700a; --pick: #15803d; --idle-dim: #c2700a1f;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { -webkit-text-size-adjust: 100% }
+body {
+  background: var(--bg); color: var(--tx); font-family: var(--sans);
+  font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+  overflow-x: hidden; font-feature-settings: "tnum" 0;
+}
+section { padding: clamp(80px, 12vw, 152px) var(--pad) }
+.in { max-width: 1080px; margin: 0 auto }
+.num { font-variant-numeric: tabular-nums }
+.eyebrow {
+  display: block; margin-bottom: 20px; font-size: 11px; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--tx4);
+}
+h2 { font-size: clamp(27px, 4.2vw, 44px); font-weight: 800; letter-spacing: -.04em; line-height: 1.22 }
+.lede { margin-top: 20px; max-width: 58ch; color: var(--tx2); font-size: clamp(16px, 1.7vw, 18.5px) }
+
+/* ─── 스크롤 시퀀스 ─────────────────────────────────────────────
+   높이를 길게 준 통 안에 화면 하나를 붙여 둔다. 스크롤이 곧 열차 선택이고,
+   내려갈수록 주황 구간이 줄어든다. 이 제품의 주장을 그대로 움직임으로 만든 것. */
+.seq { position: relative; height: 340vh }
+.stick {
+  position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column;
+  justify-content: center; gap: clamp(28px, 4.5vw, 52px); padding: clamp(56px, 8vw, 88px) var(--pad);
+  background: radial-gradient(115% 78% at 10% 0%, #141a26 0%, var(--bg) 60%);
+}
+:root[data-theme="light"] .stick { background: radial-gradient(115% 78% at 10% 0%, #e5eaf4 0%, var(--bg) 60%) }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .stick { background: radial-gradient(115% 78% at 10% 0%, #e5eaf4 0%, var(--bg) 60%) }
+}
+.stick > .in { width: 100%; display: flex; flex-direction: column; gap: clamp(26px, 4vw, 46px) }
+
+.logo { display: flex; align-items: center; gap: 11px; font-size: 13px; font-weight: 700;
+  letter-spacing: .17em; text-transform: uppercase; color: var(--tx3) }
+.logo .g { display: flex; gap: 3px; align-items: flex-end; height: 16px }
+.logo .g i { display: block; width: 3px; border-radius: 1px; transition: height .4s var(--ease) }
+.logo .g i:nth-child(1) { background: var(--rail) }
+.logo .g i:nth-child(2) { background: var(--air) }
+.logo .g i:nth-child(3) { background: var(--idle) }
+
+h1 { font-size: clamp(33px, 6.6vw, 72px); font-weight: 800; letter-spacing: -.05em; line-height: 1.1 }
+h1 .o { color: var(--idle) }
+.stick .sub { max-width: 50ch; margin-top: 20px; color: var(--tx2); font-size: clamp(16px, 1.8vw, 19px) }
+
+.stage { display: flex; flex-direction: column; gap: 13px }
+.stage-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  flex-wrap: wrap; font-size: 13px; color: var(--tx3) }
+.stage-h b { color: var(--tx); font-weight: 700; font-variant-numeric: tabular-nums }
+.stage-h .big { color: var(--idle); font-size: 15px }
+
+.rail { position: relative; height: clamp(44px, 6vw, 60px); border-radius: 3px;
+  background: var(--line2); overflow: hidden }
+.rail .s { position: absolute; top: 0; bottom: 0; transition: left .45s var(--ease), width .45s var(--ease) }
+.rail .s.r { background: var(--rail) }
+.rail .s.a { background: var(--air) }
+.rail .s.w {
+  background: repeating-linear-gradient(115deg, var(--idle) 0 9px, transparent 9px 18px), var(--idle-dim);
+}
+.rail .cap {
+  position: absolute; top: 50%; transform: translateY(-50%); margin-left: 10px;
+  padding: 4px 9px; border-radius: 2px; background: var(--bg); color: var(--idle);
+  box-shadow: 0 0 0 1px var(--idle); font-size: 11.5px; font-weight: 700;
+  letter-spacing: .03em; white-space: nowrap;
+  transition: left .45s var(--ease), opacity .25s;
+}
+.stage-f { display: flex; justify-content: space-between; font-size: 12px; color: var(--tx4);
+  font-variant-numeric: tabular-nums }
+
+.ticks { display: flex; gap: 6px; align-items: center }
+.ticks .tk { flex: 1; height: 3px; border-radius: 2px; background: var(--line); transition: background .3s }
+.ticks .tk.on { background: var(--idle) }
+.ticks .tk.done { background: var(--pick) }
+.cue { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+  font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--tx4);
+  transition: opacity .3s }
+
+/* ─── 문제 ─── */
+.prob { background: var(--bg2); border-block: 1px solid var(--line) }
+.quote { margin-top: 36px; padding: 6px 0 6px 24px; border-left: 2px solid var(--idle);
+  max-width: 58ch; font-size: clamp(17px, 2.1vw, 21px); font-weight: 550; line-height: 1.6 }
+.quote cite { display: block; margin-top: 12px; font-size: 13px; color: var(--tx4); font-style: normal }
+.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: clamp(22px, 3vw, 44px); margin-top: 48px }
+.three h3 { margin-bottom: 10px; font-size: 17px; font-weight: 750; letter-spacing: -.022em }
+.three h3 span { color: var(--idle) }
+.three p { color: var(--tx2); font-size: 15.5px }
+
+/* ─── 숫자 ─── */
+.stat { padding: clamp(46px, 6vw, 72px) var(--pad); border-bottom: 1px solid var(--line) }
+.stat .in { display: grid; grid-template-columns: minmax(190px, .9fr) 1.6fr;
+  gap: clamp(18px, 4vw, 60px); align-items: center }
+.stat b { display: block; color: var(--idle); font-size: clamp(48px, 9vw, 100px);
+  font-weight: 750; letter-spacing: -.06em; line-height: 1; font-variant-numeric: tabular-nums }
+.stat b small { margin-left: .1em; font-size: .34em; font-weight: 700; letter-spacing: -.02em }
+.stat.alt b { color: var(--pick) }
+.stat .t { font-size: clamp(17px, 2.1vw, 22px); font-weight: 750; letter-spacing: -.028em }
+.stat .d { margin-top: 9px; max-width: 52ch; color: var(--tx2); font-size: 15px }
+
+/* ─── 계산 ─── */
+.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
+  gap: 1px; margin-top: 48px; background: var(--line); border: 1px solid var(--line);
+  border-radius: 4px; overflow: hidden }
+.how > div { display: flex; flex-direction: column; gap: 9px; padding: 26px 24px; background: var(--card) }
+.how .k { font-size: 11px; letter-spacing: .12em; color: var(--tx4); font-variant-numeric: tabular-nums }
+.how h4 { font-size: 15.5px; font-weight: 750; letter-spacing: -.022em }
+.how p { font-size: 13.5px; line-height: 1.62; color: var(--tx2) }
+.how p b { color: var(--tx); font-weight: 700 }
+.how code { display: block; margin-top: auto; padding-top: 11px; border-top: 1px solid var(--line2);
+  font-family: var(--mono); font-size: 11px; color: var(--tx4) }
+
+/* ─── 도구 ─── */
+.tool { background: var(--bg2); border-top: 1px solid var(--line) }
+.picker { display: grid; grid-template-columns: 1fr 1.5fr; margin-top: 42px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 4px }
+.field { display: flex; flex-direction: column; gap: 7px; padding: 16px 20px }
+.field + .field { border-left: 1px solid var(--line) }
+.field .k { font-size: 10.5px; font-weight: 700; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--tx4) }
+select { width: 100%; padding: 5px 0; font-family: var(--sans); font-size: 16px; font-weight: 650;
+  letter-spacing: -.015em; color: var(--tx); background: transparent; border: 0;
+  border-bottom: 2px solid var(--line); border-radius: 0; appearance: none; cursor: pointer }
+select:hover { border-bottom-color: var(--tx3) }
+select:focus-visible { outline: none; border-bottom-color: var(--rail) }
+option { background: var(--card); color: var(--tx) }
+
+.verdict { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; padding: 20px 22px;
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--pick);
+  border-radius: 4px }
+.verdict.none { border-left-color: var(--tx4) }
+.verdict .h { font-size: clamp(19px, 2.3vw, 26px); font-weight: 750; letter-spacing: -.03em }
+.verdict .h em { font-style: normal; color: var(--pick) }
+.verdict .h .t { font-variant-numeric: tabular-nums }
+.verdict p { color: var(--tx2); font-size: 14.5px }
+.verdict p b { color: var(--idle); font-weight: 750 }
+
+.board { margin-top: 14px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 4px; overflow: hidden }
+.bh { display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
+  padding: 13px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap }
+.bh .k { font-size: 10.5px; font-weight: 700; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--tx4) }
+.legend { display: flex; gap: 15px; flex-wrap: wrap }
+.legend i { display: inline-flex; align-items: center; gap: 6px; font-style: normal;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tx3) }
+.legend i::before { content: ""; width: 12px; height: 4px; border-radius: 1px }
+.legend .r::before { background: var(--rail) }
+.legend .a::before { background: var(--air) }
+.legend .w::before { background: var(--idle) }
+.row { display: grid; grid-template-columns: 46px 58px 1fr 90px 50px; align-items: center;
+  gap: 13px; padding: 11px 20px; border-bottom: 1px solid var(--line2); transition: background .12s }
+.row:last-child { border-bottom: 0 }
+.row:hover { background: var(--line2) }
+.row.pick { background: color-mix(in srgb, var(--pick) 9%, transparent) }
+.row .tn { font-size: 11.5px; font-weight: 650; color: var(--tx4); font-variant-numeric: tabular-nums }
+.row.pick .tn { color: var(--pick) }
+.row .dep { font-size: 16.5px; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+.trk { position: relative; height: 20px }
+.trk .s { position: absolute; top: 6px; height: 8px; border-radius: 1px }
+.trk .s.r { background: var(--rail) }
+.trk .s.a { background: var(--air) }
+.trk .s.w { background: var(--idle); opacity: .82 }
+.row.pick .trk .s.w { opacity: 1 }
+.wt { text-align: right; font-size: 13.5px; font-weight: 650; color: var(--idle);
+  font-variant-numeric: tabular-nums }
+.row.pick .wt { color: var(--pick) }
+.pp { text-align: right; font-size: 11.5px; color: var(--tx4); font-variant-numeric: tabular-nums }
+.pp.hi { color: var(--idle); font-weight: 700 }
+.bf { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding: 11px 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--tx3) }
+.live { display: inline-flex; align-items: center; gap: 6px; color: var(--pick); font-weight: 700 }
+.live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pick);
+  animation: pulse 2.4s ease-in-out infinite }
+@keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
+
+/* ─── 한계 ─── */
+.limit { border-top: 1px solid var(--line) }
+.limit ul { display: flex; flex-direction: column; gap: 18px; margin-top: 34px; list-style: none }
+.limit li { position: relative; max-width: 64ch; padding-left: 22px; color: var(--tx2); font-size: 15px }
+.limit li::before { content: ""; position: absolute; left: 0; top: 11px; width: 9px; height: 2px;
+  background: var(--tx4) }
+.limit li b { color: var(--tx); font-weight: 700 }
+
+footer { padding: 36px var(--pad) 60px; border-top: 1px solid var(--line);
+  color: var(--tx4); font-size: 12px; line-height: 1.9 }
+footer .in { display: flex; flex-direction: column; gap: 9px }
+footer b { color: var(--tx3); font-weight: 700 }
+footer code { display: block; font-family: var(--mono); font-size: 11px }
+
+/* ─── 등장 ─── */
+.rise { opacity: 0; transform: translateY(14px);
+  transition: opacity .55s ease, transform .55s cubic-bezier(.2, .7, .3, 1) }
+.rise.on { opacity: 1; transform: none }
+
+@media (max-width: 680px) {
+  .seq { height: 300vh }
+  .stat .in { grid-template-columns: 1fr; gap: 12px }
+  .picker { grid-template-columns: 1fr }
+  .field + .field { border-left: 0; border-top: 1px solid var(--line) }
+  .row { grid-template-columns: 40px 52px 1fr 74px; gap: 10px; padding: 10px 14px }
+  .pp { display: none }
+  .bh, .bf { padding-inline: 14px }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important }
+  .seq { height: auto }
+  .stick { position: static; min-height: 0 }
+}
+
+/* ── 히어로 막대에 구간 이름을 직접 박는다 ──────────────────────
+   색만으로는 파랑·청록이 뭔지 알 수 없다. 범례는 한참 아래에 있고,
+   히어로에서 이해가 안 되면 그 아래를 안 읽는다. */
+.rail .s { display: flex; align-items: center; padding: 0 11px; overflow: hidden;
+  font-size: 11.5px; font-weight: 750; letter-spacing: -.01em; white-space: nowrap;
+  color: #0a0c11 }
+.rail .s.w { color: var(--idle); text-shadow: 0 1px 3px var(--bg), 0 0 8px var(--bg) }
+:root[data-theme="light"] .rail .s.r, :root[data-theme="light"] .rail .s.a { color: #fff }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .rail .s.r,
+  :root:not([data-theme="dark"]) .rail .s.a { color: #fff }
+}
+
+/* 스크롤이 무엇을 바꾸는지 — 글과 숫자로 못 박는다 */
+.scroller { display: flex; flex-direction: column; gap: 9px; margin-top: 6px }
+.scroller-h { min-height: 21px; font-size: 13px }
+.scroller-h .lead { color: var(--tx4) }
+.scroller-h .saved { color: var(--tx2) }
+.scroller-h .saved b { color: var(--pick); font-weight: 800;
+  font-variant-numeric: tabular-nums }
+.tlist { display: flex; gap: 6px; flex-wrap: wrap }
+.tlist .tl { font-size: 11.5px; font-weight: 700; color: var(--tx4);
+  font-variant-numeric: tabular-nums; transition: color .3s var(--ease) }
+.tlist .tl.done { color: var(--pick) }
+.tlist .tl.on { color: var(--idle) }
+
+/* 빗금 위 글자는 안 읽힌다. 바탕을 깔고 올린다. */
+.rail .s { padding: 0 }
+.rail .s > span { display: inline-flex; align-items: center; height: 100%;
+  padding: 0 11px; white-space: nowrap }
+.rail .s.w > span { background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(2px); border-radius: 0 4px 4px 0 }
+.rail .s.r > span, .rail .s.a > span { color: #080a0f }
+:root[data-theme="light"] .rail .s.r > span,
+:root[data-theme="light"] .rail .s.a > span { color: #fff }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .rail .s.r > span,
+  :root:not([data-theme="dark"]) .rail .s.a > span { color: #fff }
+}
+
+/* 막대 밖 고정 범례 — 색이 무슨 뜻인지는 폭과 무관하게 항상 보여야 한다 */
+.rail .s { padding: 0 }
+.rail .s > span { display: none }
+.seglegend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 2px;
+  font-size: 12.5px; color: var(--tx3) }
+.seglegend .sg { display: inline-flex; align-items: center; gap: 7px }
+.seglegend .sg i { width: 11px; height: 4px; border-radius: 2px; flex: 0 0 auto }
+.seglegend .sg.r i { background: var(--rail) }
+.seglegend .sg.a i { background: var(--air) }
+.seglegend .sg.w i { background: repeating-linear-gradient(115deg, var(--idle) 0 4px, transparent 4px 8px), var(--idle-dim) }
+.seglegend .sg b { color: var(--tx2); font-weight: 750; font-variant-numeric: tabular-nums }
+.seglegend .sg.w { color: var(--idle) }
+.seglegend .sg.w b { color: var(--idle); font-weight: 800 }
+
+/* 히어로에서 바로 앱으로 — 다 읽어야 갈 수 있으면 아무도 안 간다 */
+.herolinks { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 4px }
+.herolinks .or { font-size: 12.5px; color: var(--tx4) }
+.cta { display: inline-block; padding: 14px 26px; font-size: 15.5px; font-weight: 760;
+  letter-spacing: -.02em; color: #05170c; background: var(--pick); border-radius: 100px;
+  text-decoration: none; box-shadow: 0 10px 26px -14px var(--pick);
+  transition: transform .35s cubic-bezier(.32,.72,0,1) }
+.cta:hover { transform: translateY(-1px) }
+.cta:active { transform: scale(.96) }
+:root[data-theme="light"] .cta { color: #fff }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .cta { color: #fff } }
+
+.endcta { background: var(--bg2); border-top: 1px solid var(--line); text-align: center }
+.endcta .lede { margin-inline: auto }
+
+/* ── 질문 셋: 답이 있는 것과 없는 것을 색으로 가른다 ── */
+.qa { display: flex; flex-direction: column; gap: 1px; margin-top: 36px;
+  background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden }
+.qa-row { display: flex; align-items: baseline; justify-content: space-between; gap: 20px;
+  flex-wrap: wrap; padding: 18px 22px; background: var(--card) }
+.qa-row .q { font-size: clamp(16px, 2vw, 19px); font-weight: 650; letter-spacing: -.02em }
+.qa-row .a { font-size: 14.5px; font-weight: 600 }
+.qa-row .a.ok { color: var(--tx3) }
+.qa-row .a.no { color: var(--idle) }
+
+/* ── 장면: 같은 조건에서 열차만 바꿨을 때 ── */
+.scene { background: var(--bg2); border-block: 1px solid var(--line) }
+.scene .note { margin-top: 26px; max-width: 60ch; color: var(--tx2); font-size: 15px }
+.scene .note b { color: var(--tx); font-weight: 750 }
+.scene .lede b { color: var(--tx); font-weight: 700 }
+.scene-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px;
+  align-items: center; margin-top: 40px }
+.sc { padding: 22px 20px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 8px; display: flex; flex-direction: column; gap: 4px }
+.sc.bad { border-color: color-mix(in srgb, var(--idle) 40%, var(--line)) }
+.sc.good { border-color: color-mix(in srgb, var(--pick) 40%, var(--line)) }
+.sc-tag { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--tx4) }
+.sc.bad .sc-tag { color: var(--idle) } .sc.good .sc-tag { color: var(--pick) }
+.sc-time { font-size: clamp(34px, 5vw, 46px); font-weight: 800; letter-spacing: -.045em;
+  line-height: 1.05; font-variant-numeric: tabular-nums }
+.sc.good .sc-time { color: var(--pick) }
+.sc-trn { font-size: 13.5px; color: var(--tx3) }
+.sc-bar { position: relative; height: 22px; margin: 14px 0 10px; border-radius: 3px;
+  background: var(--line2); overflow: hidden }
+.sc-bar .s { position: absolute; top: 0; bottom: 0 }
+.sc-bar .s.r { background: var(--rail) } .sc-bar .s.a { background: var(--air) }
+.sc-bar .s.w { background: repeating-linear-gradient(115deg, var(--idle) 0 7px, transparent 7px 15px), var(--idle-dim) }
+.sc-wait { font-size: 15px; color: var(--tx2); font-variant-numeric: tabular-nums }
+.sc-wait b { color: var(--idle); font-weight: 800; font-size: 17px }
+.sc.good .sc-wait b { color: var(--pick) }
+.sc-vs { display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 12px; color: var(--tx4); white-space: nowrap }
+.sc-vs span { font-size: clamp(17px, 2.2vw, 22px); font-weight: 800; color: var(--idle);
+  letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+@media (max-width: 720px) {
+  .scene-grid { grid-template-columns: 1fr; gap: 12px }
+  .sc-vs { flex-direction: row; gap: 7px; padding: 2px 0 }
+}

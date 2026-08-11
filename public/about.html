@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>딱맞차 — 공항에서 버리는 시간은 몇 시 열차를 탔느냐로 정해진다</title>
+<meta name="description" content="철도도 정해진 편만 있고 공항철도도 정해진 편만 있습니다. 한 편 차이가 만드는 시간을 전국 63개 역에서 계산했습니다.">
+<meta name="theme-color" content="#0a0c11" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="seq" id="seq">
+  <div class="stick">
+    <div class="in">
+      <a class="logo" href="/">
+        <span class="g" id="logoBars"><i style="height:7px"></i><i style="height:11px"></i><i style="height:16px"></i></span>
+        딱맞차
+      </a>
+
+      <div>
+        <h1>공항에서 <span class="o">버리는 시간</span>은<br>몇 시 열차를 탔느냐로 정해진다</h1>
+        <p class="sub">불안해서 한 편 앞당겨 탄다. 그러면 공항에서 그만큼 더 기다린다.
+          얼마나 더 기다리는지는 아무도 알려주지 않는다.</p>
+      </div>
+
+      <div class="stage">
+        <div class="stage-h">
+          <span id="hcap">불러오는 중</span>
+          <span class="big" id="hwait"></span>
+        </div>
+        <div class="rail" id="hrail"></div>
+        <div class="stage-f"><span id="ht0"></span><span id="ht1"></span></div>
+        <div class="seglegend" id="hseg"></div>
+
+        <!-- 스크롤이 무엇을 바꾸는지 글로 못 박는다. 막대만으로는 인과가 안 읽힌다. -->
+        <div class="scroller">
+          <div class="scroller-h">
+            <span class="lead" id="hlead">↓ 스크롤하면 다음 열차로 넘어갑니다</span>
+            <span class="saved" id="hsaved" hidden></span>
+          </div>
+          <div class="ticks" id="hticks"></div>
+          <div class="tlist" id="htlist"></div>
+        </div>
+      </div>
+    </div>
+    <div class="herolinks">
+      <a class="cta" href="/">내 열차 찾아보기</a>
+      <span class="or">아래로 내리면 어떻게 계산하는지 나옵니다</span>
+    </div>
+    <div class="cue" id="cue">scroll</div>
+  </div>
+</div>
+
+<section class="prob">
+  <div class="in">
+    <span class="eyebrow">문제</span>
+    <h2>질문 세 개.<br>답이 있는 건 하나뿐입니다.</h2>
+
+    <div class="qa">
+      <div class="qa-row rise">
+        <span class="q">"공항 몇 시까지 가야 해?"</span>
+        <span class="a ok">압니다. 공항공사 권고는 세 시간 전.</span>
+      </div>
+      <div class="qa-row rise">
+        <span class="q">"그럼 몇 시 기차 타야 해?"</span>
+        <span class="a no">알려주는 곳이 없습니다.</span>
+      </div>
+      <div class="qa-row rise">
+        <span class="q">"한 편 일찍 타면 얼마나 손해야?"</span>
+        <span class="a no">계산해 본 적이 없습니다.</span>
+      </div>
+    </div>
+
+    <p class="lede">그래서 사람들은 불안한 만큼 앞당겨 탑니다.
+      그리고 공항에서 그만큼을 기다립니다.</p>
+
+    <blockquote class="quote rise">
+      광주에서 올라가는데 엄청 빨리 가거나 해서, 할 거 다 하고 시간 남으면 기다렸다가 가지.
+      <cite>— 이 서비스를 만든 사람의 실제 경험</cite>
+    </blockquote>
+
+    <div class="three">
+      <div class="rise">
+        <h3>자동차라면 <span>10분 늦게</span> 나가면 됩니다</h3>
+        <p>출발 시각을 1분 단위로 고칠 수 있습니다. 그래서 "몇 시에 나가라"는 안내가
+          바로 쓸 수 있는 답이 됩니다.</p>
+      </div>
+      <div class="rise">
+        <h3>열차는 <span>한 편이 곧 한 시간</span>입니다</h3>
+        <p>8시 12분에 나가라고 해도 그 시각에 열차가 없으면 소용없습니다.
+          필요한 답은 "이 열차 말고 저 열차"입니다.</p>
+      </div>
+      <div class="rise">
+        <h3>게다가 <span>두 번 갈아탑니다</span></h3>
+        <p>공항철도는 하루 156편, 간격 중간값 6분이라 놓쳐도 그만큼입니다.
+          큰 쪽은 언제나 열차입니다 — 한 편이 곧 한 시간입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="in">
+    <span class="eyebrow">그래서 얼마나</span>
+    <h2>같은 비행기, 같은 역.<br>열차만 바꿨습니다.</h2>
+    <p class="lede" id="sceneLede">불러오는 중</p>
+    <div class="scene-grid" id="sceneGrid"></div>
+    <p class="note" id="sceneNote"></p>
+  </div>
+</section>
+
+<div id="stats"></div>
+
+<section>
+  <div class="in">
+    <span class="eyebrow">계산</span>
+    <h2>공공데이터 세 개를 시간 순서로 이어 붙인다</h2>
+    <p class="lede">코레일이 열차를, 인천국제공항공사가 공항철도와 항공편을 연다.
+      두 기관 데이터가 둘 다 있어야 한 줄이 완성된다. 어느 한쪽만으로는 계산이 성립하지 않는다.</p>
+    <div class="how">
+      <div class="rise">
+        <span class="k">01</span>
+        <h4>몇 시까지 닿아야 하나</h4>
+        <p>항공편의 출발 시각과 터미널을 받아 탑승 수속 마감을 잡고, 공항철도에서 내려
+          창구까지 걷는 시간을 빼 <b>공항철도 도착 마감</b>을 만든다.</p>
+        <code>15140153 항공기 운항 현황 상세</code>
+      </div>
+      <div class="rise">
+        <span class="k">02</span>
+        <h4>어느 공항철도를 타야 하나</h4>
+        <p>서울역에서 그 터미널까지, 마감 안에 닿는 편만 남긴다. 계획 시각과 함께
+          <b>실제 운행 기록</b>이 들어 있어 소요시간을 실측으로 쓴다.</p>
+        <code>15098226 인천공항 공항철도 운행정보</code>
+      </div>
+      <div class="rise">
+        <span class="k">03</span>
+        <h4>어느 열차를 타야 하나</h4>
+        <p>앞으로의 시각표는 <b>그 역에서 출발하는 열차만</b> 준다. 광주송정은 그게 12편인데
+          실제 정차는 40편. 나머지를 같은 요일 지난 6주 기록으로 되살린다.</p>
+        <code>15125762 한국철도공사 열차운행정보</code>
+      </div>
+      <div class="rise">
+        <span class="k">04</span>
+        <h4>그 열차가 늦으면</h4>
+        <p>같은 열차의 지난 도착 기록 중 목표한 공항철도에 대지 못한 비율을 낸다.
+          기록이 3번보다 적으면 <b>표시하지 않는다.</b></p>
+        <code>같은 데이터의 계획 시각 대 실제 시각</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="in">
+    <span class="eyebrow">말로</span>
+    <h2>“광주송정에서 내일 오사카 가는데<br>몇 시 기차 타야 돼?”</h2>
+    <p class="lede">역 63개와 항공편 550편을 목록에서 찾는 게 번거로우면, 그냥 이렇게 물으면 된다.
+      알아듣는 일은 하이퍼클로바 X가, 계산은 위의 엔진이 한다.</p>
+    <div class="how">
+      <div class="rise">
+        <span class="k">AI</span>
+        <h4>말을 알아듣는 일만 한다</h4>
+        <p>문장에서 <b>목적지와 편명</b>을 알아듣는다. 역·도시·날짜는 글자 그대로 맞춘다 —
+          시험에서 “목포”와 “내일”을 놓친 적이 있어 이름은 LLM 에 맡기지 않는다.</p>
+        <code>HyperCLOVA X · HCX-005</code>
+      </div>
+      <div class="rise">
+        <span class="k">✓</span>
+        <h4>답 문장은 AI가 쓰지 않는다</h4>
+        <p>답은 <b>계산 결과를 그대로 문장 틀에 끼워</b> 만든다. 처음엔 AI가 옮기고 시각을
+          대조해 걸렀는데, 숫자는 맞고 <b>숫자에 붙는 말이 틀리는</b> 답이 통과했다.
+          그래서 옮기는 일을 빼앗았다.</p>
+        <code>답의 모든 문장 = 계산값 · LLM 생성 0</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="in">
+    <span class="eyebrow">반대 방향</span>
+    <h2>내리는 쪽도 같은 계산이다</h2>
+    <p class="lede">인천공항에 막 내린 사람에게 필요한 답은 “지금 나가면 몇 시 열차를 탈 수 있나”다.
+      같은 사슬을 거꾸로 걷는다. 화면 위 전환 하나로 바뀐다.</p>
+    <div class="how">
+      <div class="rise">
+        <span class="k">↓</span>
+        <h4>나가는 길</h4>
+        <p>지방역 출발 → 서울·용산 → 공항철도 → <b>비행기 출발</b>.
+          마감이 있어 “늦으면 못 탄다”가 계산을 지배한다.</p>
+        <code>탑승 수속 마감에서 거꾸로</code>
+      </div>
+      <div class="rise">
+        <span class="k">↑</span>
+        <h4>들어오는 길</h4>
+        <p><b>비행기 도착</b> → 입국심사·수하물 → 공항철도 → 서울·용산 → 지방역.
+          마감이 없어 기준이 “언제 집에 닿느냐”로 바뀐다.</p>
+        <code>도착편 558편 · 하행 열차 실적 복원</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tool">
+  <div class="in">
+    <span class="eyebrow">써 보기</span>
+    <h2>전국 63개 역에서 됩니다</h2>
+    <p class="lede" id="toolLede">불러오는 중</p>
+    <p style="margin-top:28px"><a class="cta" href="/">내 열차 찾아보기 →</a></p>
+  </div>
+</section>
+
+<section class="limit">
+  <div class="in">
+    <span class="eyebrow">한계</span>
+    <h2>지금 못 하는 것</h2>
+    <ul>
+      <li class="rise"><b>열차가 지금 몇 분 늦었는지는 모른다.</b> 공공데이터에 실시간 지연 정보가 없어
+        지난 기록으로 확률만 낸다.</li>
+      <li class="rise"><b>항공사마다 다른 수속 마감 시각을 모른다.</b> 공공데이터에 없어 출발 60분 전으로
+        일괄 계산하고, 화면에 그렇게 잡았다고 적어 둔다.</li>
+      <li class="rise"><b>환승 도보 시간이 실측이 아니다.</b> 용산역에서 서울역까지, 공항철도에서 내려
+        수속 창구까지 — 두 값은 현장에서 직접 재서 바꾼다.</li>
+      <li class="rise"><b>출국장에서 몇 분 기다릴지는 계산하지 않는다.</b> 승객 예고 데이터는 사람 수만 주고
+        그걸 시간으로 옮길 근거가 공공데이터에 없다. 없는 값을 넘겨짚지 않는다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="endcta">
+  <div class="in">
+    <h2>이제 직접 해보세요</h2>
+    <p class="lede">출발역과 항공편만 고르면 됩니다.</p>
+    <p style="margin-top:26px"><a class="cta" href="/">내 열차 찾아보기</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <div><b>이 페이지의 모든 시각과 확률은 공공데이터를 실제로 불러 계산한 값이다.</b>
+      비행기와 공항철도는 열 때마다 새로 받아 온다.</div>
+    <div>
+      <code>한국철도공사_열차운행정보 15125762</code>
+      <code>인천국제공항공사_인천공항 공항철도 운행정보 15098226</code>
+      <code>인천국제공항공사_항공기 운항 현황 상세 조회 15140153</code>
+    </div>
+    <div id="meta"></div>
+  </div>
+</footer>
+
+<script type="module" src="/about.js"></script>
+</body>
+</html>
